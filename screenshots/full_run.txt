@@ -1,0 +1,1301 @@
+TREE STRUCTURE
+[o] Root
+    [-] Recharge
+        -^- Not
+            --> BatteryOK
+        --> GoToDock
+    [-] Deliver
+        --> ParcelAvailable
+        --> PickParcel
+        -^- Timeout(30s)
+            -^- Retry(3)
+                {-} TryRoute
+                    [o] ClearOrReroute
+                        --> PathClear
+                        --> WaitOrReroute
+                    --> MoveToDestination
+        --> DeliverParcel
+        --> ReturnToDock
+    --> Idle
+
+Writing C:\Users\Aryan Nair\OneDrive\Desktop\Agentic AI\Lab07-Behavior-Trees\delivery_tree.dot
+Writing C:\Users\Aryan Nair\OneDrive\Desktop\Agentic AI\Lab07-Behavior-Trees\delivery_tree.png
+(Graphviz image skipped: FileNotFoundError; ASCII diagram used instead)
+========================================================================
+SCENARIO a) Normal delivery  (start battery=90%, obstacle=False)
+========================================================================
+
+--- tick 01 | battery=86% position=corridor 1/5 parcel=picked route=main ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=90%
+        --> GoToDock [-]
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=waiting
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.99992910000583s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [*] -- moving 1/5, battery=86%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 02 | battery=82% position=corridor 2/5 parcel=picked route=main ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=86%
+        --> GoToDock [-]
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.999603000003844s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [*] -- moving 2/5, battery=82%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 03 | battery=78% position=corridor 3/5 parcel=picked route=main ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=82%
+        --> GoToDock [-]
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.999426100002893s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [*] -- moving 3/5, battery=78%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 04 | battery=74% position=corridor 4/5 parcel=picked route=main ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=78%
+        --> GoToDock [-]
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.999277800001437s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [*] -- moving 4/5, battery=74%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 05 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=74%
+        --> GoToDock [-]
+    [-] Deliver [✓]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [✓] -- child finished before timeout triggered
+            -^- Retry(3) [✓] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [✓]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [✓] -- moving 5/5, battery=70%
+        --> DeliverParcel [✓] -- parcel delivered
+        --> ReturnToDock [✓] -- back at dock
+    --> Idle [-]
+
+
+--- tick 06 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 07 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 08 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 09 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 10 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 11 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 12 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 13 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 14 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 15 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 16 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 17 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 18 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 19 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 20 | battery=70% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=70%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=70%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+FINAL: parcel=delivered, position=dock, battery=70%, route=main
+
+========================================================================
+SCENARIO b) Low battery at the start  (start battery=15%, obstacle=False)
+========================================================================
+
+--- tick 01 | battery=15% position=dock parcel=waiting route=main ---
+[o] Root [*]
+    [-] Recharge [*]
+        -^- Not [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery=15% (charging latch on)
+        --> GoToDock [*] -- driving to dock
+    [-] Deliver [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Timeout(30s) [-]
+            -^- Retry(3) [-]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-]
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 02 | battery=55% position=dock parcel=waiting route=main ---
+[o] Root [*]
+    [-] Recharge [*]
+        -^- Not [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery=15% (charging latch on)
+        --> GoToDock [*] -- charging, battery=55%
+    [-] Deliver [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Timeout(30s) [-]
+            -^- Retry(3) [-]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-]
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 03 | battery=95% position=dock parcel=waiting route=main ---
+[o] Root [*]
+    [-] Recharge [*]
+        -^- Not [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery=55% (charging latch on)
+        --> GoToDock [*] -- charging, battery=95%
+    [-] Deliver [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Timeout(30s) [-]
+            -^- Retry(3) [-]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-]
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 04 | battery=100% position=dock parcel=waiting route=main ---
+[o] Root [✓]
+    [-] Recharge [✓]
+        -^- Not [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery=95% (charging latch on)
+        --> GoToDock [✓] -- charging, battery=100%
+    [-] Deliver [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Timeout(30s) [-]
+            -^- Retry(3) [-]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-]
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 05 | battery=96% position=corridor 1/5 parcel=picked route=main ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=100%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=waiting
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.99996910000482s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [*] -- moving 1/5, battery=96%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 06 | battery=92% position=corridor 2/5 parcel=picked route=main ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=96%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.999809300003108s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [*] -- moving 2/5, battery=92%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 07 | battery=88% position=corridor 3/5 parcel=picked route=main ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=92%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.999662900001567s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [*] -- moving 3/5, battery=88%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 08 | battery=84% position=corridor 4/5 parcel=picked route=main ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=88%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.999508500004595s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [*] -- moving 4/5, battery=84%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 09 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=84%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✓]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [✓] -- child finished before timeout triggered
+            -^- Retry(3) [✓] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [✓]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✓] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [✓] -- moving 5/5, battery=80%
+        --> DeliverParcel [✓] -- parcel delivered
+        --> ReturnToDock [✓] -- back at dock
+    --> Idle [-]
+
+
+--- tick 10 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 11 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 12 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 13 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 14 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 15 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 16 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 17 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 18 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 19 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 20 | battery=80% position=dock parcel=delivered route=main ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=80%
+        --> GoToDock [-] -- charging, battery=100%
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path clear
+                        --> WaitOrReroute [-]
+                    --> MoveToDestination [-] -- moving 5/5, battery=80%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+FINAL: parcel=delivered, position=dock, battery=80%, route=main
+
+========================================================================
+SCENARIO c) Obstacle on the path  (start battery=90%, obstacle=True)
+========================================================================
+
+--- tick 01 | battery=90% position=office parcel=picked route=main ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=90%
+        --> GoToDock [-]
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=waiting
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.999952199999825s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [*]
+                        --> PathClear [✕] -- path blocked
+                        --> WaitOrReroute [*] -- waiting for obstacle to clear
+                    --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 02 | battery=81% position=corridor 1/5 parcel=picked route=alternate ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=90%
+        --> GoToDock [-]
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.999556000002485s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✕] -- path blocked
+                        --> WaitOrReroute [✓] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [*] -- moving 1/5, battery=81%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 03 | battery=77% position=corridor 2/5 parcel=picked route=alternate ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=81%
+        --> GoToDock [-]
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.99932540000009s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✕] -- path blocked
+                        --> WaitOrReroute [✓] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [*] -- moving 2/5, battery=77%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 04 | battery=73% position=corridor 3/5 parcel=picked route=alternate ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=77%
+        --> GoToDock [-]
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.999158800004807s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✕] -- path blocked
+                        --> WaitOrReroute [✓] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [*] -- moving 3/5, battery=73%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 05 | battery=69% position=corridor 4/5 parcel=picked route=alternate ---
+[o] Root [*]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=73%
+        --> GoToDock [-]
+    [-] Deliver [*]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [*] -- time still ticking ... [remaining: 29.99900090000301s]
+            -^- Retry(3) [*] -- running [status: 0 failure from 3]
+                {-} TryRoute [*]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✕] -- path blocked
+                        --> WaitOrReroute [✓] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [*] -- moving 4/5, battery=69%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle [-]
+
+
+--- tick 06 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=69%
+        --> GoToDock [-]
+    [-] Deliver [✓]
+        --> ParcelAvailable [✓] -- parcel=picked
+        --> PickParcel [✓] -- parcel picked up at office
+        -^- Timeout(30s) [✓] -- child finished before timeout triggered
+            -^- Retry(3) [✓] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [✓]
+                    [o] ClearOrReroute [✓]
+                        --> PathClear [✕] -- path blocked
+                        --> WaitOrReroute [✓] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [✓] -- moving 5/5, battery=65%
+        --> DeliverParcel [✓] -- parcel delivered
+        --> ReturnToDock [✓] -- back at dock
+    --> Idle [-]
+
+
+--- tick 07 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 08 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 09 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 10 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 11 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 12 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 13 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 14 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 15 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 16 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 17 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 18 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 19 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+--- tick 20 | battery=65% position=dock parcel=delivered route=alternate ---
+[o] Root [✓]
+    [-] Recharge [✕]
+        -^- Not [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery=65%
+        --> GoToDock [-]
+    [-] Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel=delivered
+        --> PickParcel [-] -- parcel picked up at office
+        -^- Timeout(30s) [-] -- child finished before timeout triggered
+            -^- Retry(3) [-] -- succeeded [status: 0 failure from 3]
+                {-} TryRoute [-]
+                    [o] ClearOrReroute [-]
+                        --> PathClear [-] -- path blocked
+                        --> WaitOrReroute [-] -- switched to alternate route (-5% battery)
+                    --> MoveToDestination [-] -- moving 5/5, battery=65%
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at dock
+    --> Idle [✓] -- nothing to do
+
+
+FINAL: parcel=delivered, position=dock, battery=65%, route=alternate
+
